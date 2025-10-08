@@ -1,0 +1,116 @@
+{
+  "name": "perplexity-desk",
+  "version": "1.0.0",
+  "description": "Perplexity Desktop Wrapper",
+  "author": {
+    "name": "Tarun Gautam",
+    "email": "its.tarun01@gmail.com"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^28.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "archiver": "^5.3.2",
+    "auto-launch": "^5.0.6",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.6.2",
+    "express": "^4.18.2",
+    "marked": "^16.1.2",
+    "pdfkit": "^0.13.0",
+    "jsdom": "^24.0.0",
+    "node-cache": "^5.1.2",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^2.7.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "ws": "^8.18.3"
+  },
+  "build": {
+    "appId": "com.tarun.perplexityapp",
+    "productName": "PerplexityDesk",
+    "asarUnpack": [
+      "node_modules/ws/**",
+      "node_modules/node-fetch/**"
+    ],
+    "files": [
+      "**/*",
+      "!release{,/**}",
+      "!dist{,/**}",
+      "!out{,/**}",
+      "!coverage{,/**}",
+      "!**/{test,tests,__tests__}{,/**}",
+      "!**/{example,examples,sample,samples,demo}{,/**}",
+      "!**/*.{map,md,markdown}",
+      "!**/.git{,/**}",
+      "!**/.github{,/**}",
+      "!**/.vscode{,/**}",
+      "!node_modules/electron{,/**}"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "tarunerror",
+        "repo": "PerplexityDesk"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "background": null,
+      "format": "UDZO",
+      "title": "${productName}-${version}-${arch}",
+      "window": {
+        "width": 600,
+        "height": 400
+      },
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "include": "installer.nsh",
+      "license": "build/EULA.txt"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility",
+      "icon": "icon1.png"
+    },
+    "icon": "icon1.png"
+  }
+}
